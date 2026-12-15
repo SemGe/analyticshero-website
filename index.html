@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnalyticsHero – Shopify Blog Analytics: See Which Posts Drive Product Clicks</title>
+<meta name="description" content="Free Shopify app that shows which blog posts bring product clicks. Track views, reading time and engagement, get AI tips and a weekly email. No Google Analytics needed.">
+<link rel="canonical" href="https://www.analyticshero.io/">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="theme-color" content="#1e90ff">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.analyticshero.io/">
+<meta property="og:title" content="AnalyticsHero – See which blog posts drive product clicks">
+<meta property="og:description" content="Free Shopify blog analytics: views, reading time, product clicks, AI tips and a weekly email.">
+<meta property="og:image" content="https://www.analyticshero.io/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AnalyticsHero – Blog Analytics and Performance",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Shopify",
+  "url": "https://www.analyticshero.io/",
+  "downloadUrl": "https://apps.shopify.com/analyticshero",
+  "description": "Shopify app that shows which blog posts bring product clicks, with views, reading time, AI insights, a content audit and a weekly email summary.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "BlogHero" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Do I need Google Analytics?","acceptedAnswer":{"@type":"Answer","text":"No. AnalyticsHero tracks your blog on its own. Install the app and tracking starts automatically."}},
+    {"@type":"Question","name":"How much does AnalyticsHero cost?","acceptedAnswer":{"@type":"Answer","text":"AnalyticsHero is currently free, with all features included."}},
+    {"@type":"Question","name":"When will I see data?","acceptedAnswer":{"@type":"Answer","text":"Data appears as soon as visitors read your blog posts. Historical data from before the install is not available."}},
+    {"@type":"Question","name":"Does it slow down my store?","acceptedAnswer":{"@type":"Answer","text":"AnalyticsHero is built to stay lightweight: tracking runs through Shopify's built-in pixel system and a small script."}},
+    {"@type":"Question","name":"What does the weekly email contain?","acceptedAnswer":{"@type":"Answer","text":"Your blog views, reading time and product clicks for the week, your top article and one tip to improve. It is only sent in weeks with blog views, and you can turn it off anytime."}}
+  ]
+}
+</script>
+<style>
+:root{--blue:#1e90ff;--blue-d:#0b6fd6;--ink:#0f172a;--text:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#ffffff;--soft:#f4f7fc;--tint:#eaf3ff;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.eyebrow{display:inline-block;background:var(--tint);color:var(--blue-d);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 26px;border-radius:12px;transition:background .15s,transform .15s;box-shadow:0 8px 22px rgba(30,144,255,.28)}
+.btn:hover{background:var(--blue-d);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--ink);font-size:19px}
+.brand img{width:36px;height:36px}
+.links{display:flex;align-items:center;gap:28px}
+.links a{text-decoration:none;color:var(--text);font-weight:500;font-size:15px}
+.links a:hover{color:var(--ink)}
+.links .btn{font-size:15px;padding:10px 18px;color:#fff}
+@media (max-width:760px){.links a:not(.btn){display:none}}
+
+/* hero */
+.hero{background:radial-gradient(circle at 85% 0%,#dbeafe 0,rgba(219,234,254,0) 45%),radial-gradient(circle at 0% 100%,#eef2ff 0,rgba(238,242,255,0) 45%),var(--soft);padding:80px 0 90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero p.lead{font-size:20px;margin:22px 0 32px;max-width:540px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.trust{margin-top:22px;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
+.trust span::before{content:"✓";color:#16a34a;font-weight:800;margin-right:6px}
+.frame{background:#fff;border-radius:16px;box-shadow:0 30px 80px rgba(15,23,42,.16),0 4px 16px rgba(15,23,42,.06);overflow:hidden;border:1px solid var(--line)}
+.frame .bar{height:34px;background:#f1f5f9;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line)}
+.frame .bar i{width:11px;height:11px;border-radius:50%;background:#cbd5e1;display:block}
+.hero-visual{position:relative}
+.chip{position:absolute;background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14.5px;color:var(--ink);box-shadow:0 10px 30px rgba(15,23,42,.14);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip b{width:9px;height:9px;border-radius:50%;display:block}
+.chip.a{top:-18px;right:20px}.chip.b{bottom:-18px;left:24px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero{padding:56px 0 70px}}
+
+/* problem */
+.problem{padding:76px 0 30px;text-align:center}
+.problem h2{max-width:760px;margin:0 auto}
+.problem p{max-width:640px;margin:18px auto 0;font-size:18.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.stat{background:var(--soft);border-radius:var(--radius);padding:26px;text-align:left}
+.stat strong{display:block;font-size:19px;color:var(--ink);margin-bottom:6px}
+@media (max-width:760px){.stats{grid-template-columns:1fr}}
+
+/* features */
+.features{padding:70px 0}
+.feature{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center;padding:46px 0}
+.feature.rev{grid-template-columns:1.15fr 1fr}
+.feature.rev .copy{order:2}
+.feature .copy p{font-size:18px;margin:16px 0 18px}
+.feature ul,.checks{list-style:none;display:grid;gap:10px}
+.feature li,.checks li{display:flex;gap:10px;align-items:flex-start}
+.feature li::before,.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.shot{border-radius:16px;overflow:hidden;box-shadow:0 22px 60px rgba(15,23,42,.13);border:1px solid var(--line);background:#f1f1f1}
+@media (max-width:900px){.feature,.feature.rev{grid-template-columns:1fr;gap:28px;padding:30px 0}.feature.rev .copy{order:0}}
+
+/* email */
+.email{background:linear-gradient(180deg,var(--soft),#fff);padding:90px 0}
+.email-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.email-grid p{font-size:18.5px;margin:18px 0 22px}
+.email .mail{max-width:340px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(15,23,42,.16)}
+@media (max-width:900px){.email-grid{grid-template-columns:1fr}}
+
+/* steps */
+.steps{padding:90px 0;text-align:center}
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;text-align:left}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.num{width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--blue-d);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:18px}
+.step p{margin-top:8px}
+@media (max-width:760px){.step-grid{grid-template-columns:1fr}}
+
+/* faq */
+.faq{background:var(--soft);padding:90px 0}
+.faq-list{max-width:780px;margin:40px auto 0;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px}
+
+/* final cta */
+.final{padding:96px 0;text-align:center}
+.final .box{background:linear-gradient(135deg,#1e90ff,#2563eb);border-radius:28px;padding:64px 28px;color:#e0ecff}
+.final h2{color:#fff}
+.final p{font-size:19px;margin:16px auto 30px;max-width:560px}
+.final .btn{background:#fff;color:var(--blue-d);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.final .btn:hover{background:#f1f5ff}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.foot nav{display:flex;gap:22px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="AnalyticsHero home"><img src="logo.svg" alt="" width="36" height="36">AnalyticsHero</a>
+    <nav class="links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#weekly-email">Weekly email</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="https://apps.shopify.com/analyticshero">Install free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Blog analytics for Shopify</span>
+        <h1>See which blog posts bring product clicks</h1>
+        <p class="lead">AnalyticsHero shows you which articles send readers to your products, which ones don't, and what to fix. Without the complexity of Google Analytics.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://apps.shopify.com/analyticshero">Install free on Shopify →</a>
+          <a class="btn ghost" href="#features">See features</a>
+        </div>
+        <div class="trust"><span>Free</span><span>Setup in minutes</span><span>No Google Analytics needed</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="dashboard.png" width="1012" height="640" alt="AnalyticsHero dashboard with blog views, product clicks, session duration and AI insights">
+        </div>
+        <div class="chip a"><b style="background:#16a34a"></b>Product clicks per post</div>
+        <div class="chip b"><b style="background:var(--blue)"></b>AI tips on what to fix</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem">
+    <div class="wrap">
+      <h2>Most blog posts get views, but no product clicks</h2>
+      <p>You put time into writing articles. But which ones actually lead readers to your products? Shopify's reports don't tell you.</p>
+      <div class="stats">
+        <div class="stat"><strong>Know what works</strong>See views, reading time and product clicks for every article.</div>
+        <div class="stat"><strong>Fix what doesn't</strong>Find posts with readers but zero clicks, and get concrete tips.</div>
+        <div class="stat"><strong>Stay on top, effortlessly</strong>A short weekly email brings the key numbers to your inbox.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="feature">
+        <div class="copy">
+          <span class="eyebrow">Content to commerce</span>
+          <h2>See which posts sell which products</h2>
+          <p>Track every click from an article to a product. Find your best-performing posts and the products readers care about.</p>
+          <ul>
+            <li>Top posts by sessions and engagement</li>
+            <li>Top clicked products from your blog</li>
+            <li>Trends compared to the previous period</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="top-posts.png" width="1012" height="510" alt="Top 5 blog posts by sessions and engagement, and top 5 clicked products" loading="lazy"></div>
+      </div>
+
+      <div class="feature rev">
+        <div class="copy">
+          <span class="eyebrow">AI insights</span>
+          <h2>Know exactly what to fix next</h2>
+          <p>AnalyticsHero turns your blog data into clear, practical tips: which article needs a better headline, where a product link is missing, what topic to write about next.</p>
+          <ul>
+            <li>Performance, content and conversion tips</li>
+            <li>Based on your own blog data</li>
+            <li>Updated automatically</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="dashboard.png" width="1012" height="640" alt="AI insight cards with performance, content and conversion recommendations" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div class="copy">
+          <span class="eyebrow">Content audit</span>
+          <h2>Find SEO gaps in every post</h2>
+          <p>An automatic audit checks all your articles and lists what to improve, post by post.</p>
+          <ul>
+            <li>Missing meta descriptions</li>
+            <li>Posts without product links</li>
+            <li>Images without alt text</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="content-audit.png" width="1028" height="700" alt="Blog content audit listing SEO issues per post" loading="lazy"></div>
+      </div>
+
+      <div class="feature rev">
+        <div class="copy">
+          <span class="eyebrow">AI content tools</span>
+          <h2>Improve weak posts in one click</h2>
+          <p>Get better headline ideas, optimized text and new topic suggestions for articles that underperform.</p>
+          <ul>
+            <li>Headline generator</li>
+            <li>Content optimization</li>
+            <li>Topic ideas for new posts</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="ai-tools.png" width="968" height="510" alt="AI content optimization tools: improve article text, headline optimizer and content expansion ideas" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="email" id="weekly-email">
+    <div class="wrap email-grid">
+      <div>
+        <span class="eyebrow">Weekly insights email</span>
+        <h2>Your blog results in your inbox, every week</h2>
+        <p>No need to log in. Every week you get a short summary of how your blog performed, and one concrete tip to turn readers into buyers.</p>
+        <ul class="checks">
+          <li>Views, reading time and product clicks</li>
+          <li>Comparison with last week</li>
+          <li>Your top article and a tip to improve</li>
+          <li>Only sent in weeks with blog views, easy to turn off</li>
+        </ul>
+      </div>
+      <div class="mail"><img src="weekly-email.png" width="728" height="1374" alt="Example weekly email: 312 views, 1:45 average reading time, 9 product clicks, top article and a tip"></div>
+    </div>
+  </section>
+
+  <section class="steps" id="how-it-works">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>Up and running in minutes</h2>
+      <div class="step-grid">
+        <div class="step"><div class="num">1</div><h3>Install the app</h3><p>Add AnalyticsHero from the Shopify App Store. It's free.</p></div>
+        <div class="step"><div class="num">2</div><h3>Tracking starts automatically</h3><p>No code and no Google Analytics. Data appears as soon as visitors read your posts.</p></div>
+        <div class="step"><div class="num">3</div><h3>Get insights and tips</h3><p>See your dashboard anytime and get the most important numbers by email every week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div style="text-align:center"><span class="eyebrow">FAQ</span><h2>Questions merchants ask</h2></div>
+      <div class="faq-list">
+        <details><summary>Do I need Google Analytics?</summary><p>No. AnalyticsHero tracks your blog on its own. Install the app and tracking starts automatically.</p></details>
+        <details><summary>How much does it cost?</summary><p>AnalyticsHero is currently free, with all features included.</p></details>
+        <details><summary>When will I see data?</summary><p>As soon as visitors read your blog posts. Historical data from before the install isn't available, so the dashboard fills up over the first days.</p></details>
+        <details><summary>Does it slow down my store?</summary><p>AnalyticsHero is built to stay lightweight: tracking runs through Shopify's built-in pixel system and a small script.</p></details>
+        <details><summary>What does the weekly email contain?</summary><p>Your blog views, reading time and product clicks for the week, your top article and one tip to improve. It's only sent in weeks with blog views, and you can turn it off anytime in the app.</p></details>
+              </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="box">
+        <h2>Find out which posts bring you customers</h2>
+        <p>Install AnalyticsHero for free and see your first blog insights within days.</p>
+        <a class="btn" href="https://apps.shopify.com/analyticshero">Install free on Shopify →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 BlogHero · Berlin, Germany</div>
+    <nav aria-label="Footer">
+      <a href="https://apps.shopify.com/analyticshero">Shopify App Store</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:hello@bloghero.io">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
