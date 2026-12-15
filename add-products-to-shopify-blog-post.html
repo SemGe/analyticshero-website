@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Add Products to a Shopify Blog Post (and See If Readers Click Them)</title>
+<meta name="description" content="Step-by-step: add product links, linked product images and featured products to your Shopify blog posts. Then track which products readers click.">
+<link rel="canonical" href="https://www.analyticshero.io/add-products-to-shopify-blog-post.html">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="theme-color" content="#1e90ff">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.analyticshero.io/add-products-to-shopify-blog-post.html">
+<meta property="og:title" content="How to Add Products to a Shopify Blog Post (and See If Readers Click Them)">
+<meta property="og:description" content="Step-by-step: add product links, linked product images and featured products to your Shopify blog posts. Then track which products readers click.">
+<meta property="og:image" content="https://www.analyticshero.io/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to add products to a Shopify blog post, and see if readers click them", "description": "Step-by-step: add product links, linked product images and featured products to your Shopify blog posts. Then track which products readers click.", "url": "https://www.analyticshero.io/add-products-to-shopify-blog-post.html", "mainEntityOfPage": "https://www.analyticshero.io/add-products-to-shopify-blog-post.html", "image": "https://www.analyticshero.io/og-image.jpg", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Person", "name": "Georgios Semertzidis"}, "publisher": {"@type": "Organization", "name": "AnalyticsHero", "logo": {"@type": "ImageObject", "url": "https://www.analyticshero.io/logo.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.analyticshero.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.analyticshero.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "How to add products to a Shopify blog post, and see if readers click them", "item": "https://www.analyticshero.io/add-products-to-shopify-blog-post.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I link a product in a Shopify blog post?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the product URL, open the post under Online Store → Blog posts, select the text, click the link button in the editor and paste the URL."}}, {"@type": "Question", "name": "Can I show a product box in a Shopify blog post?", "acceptedAnswer": {"@type": "Answer", "text": "Many Online Store 2.0 themes let you add a product section to the blog post template in the theme editor. Note that it then appears on every post using that template."}}, {"@type": "Question", "name": "How many product links should a blog post have?", "acceptedAnswer": {"@type": "Answer", "text": "Two or three well-placed links are usually enough: one early in the article and one call to action at the end."}}, {"@type": "Question", "name": "How can I see which products readers click from my blog?", "acceptedAnswer": {"@type": "Answer", "text": "Shopify doesn't show this by default. AnalyticsHero tracks product clicks per blog post automatically, without Google Analytics."}}]}</script>
+<style>
+:root{--blue:#1e90ff;--blue-d:#0b6fd6;--ink:#0f172a;--text:#334155;--muted:#64748b;--line:#e2e8f0;--soft:#f4f7fc;--tint:#eaf3ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue-d)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--ink);font-size:19px}
+.brand img{width:36px;height:36px}
+.links{display:flex;align-items:center;gap:28px}
+.links a{text-decoration:none;color:var(--text);font-weight:500;font-size:15px}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue-d);color:#fff!important;text-decoration:none;font-weight:700;font-size:16px;padding:13px 22px;border-radius:12px}
+.btn:hover{background:#0957ab}
+.links .btn{font-size:15px;padding:10px 18px}
+@media (max-width:760px){.links a:not(.btn){display:none}}
+.crumbs{font-size:14px;color:var(--muted);margin:34px 0 18px}
+.crumbs a{color:var(--muted)}
+article{max-width:740px;margin:0 auto;padding:0 24px 70px}
+article h1{font-size:clamp(32px,4.6vw,46px);line-height:1.12;letter-spacing:-.02em;color:var(--ink);font-weight:800;margin-bottom:16px}
+.meta{color:var(--muted);font-size:15px;margin-bottom:30px}
+.intro{font-size:20px;color:var(--ink);margin-bottom:26px}
+article h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:46px 0 14px}
+article h3{font-size:20px;color:var(--ink);margin:30px 0 10px}
+article p{margin-bottom:18px;font-size:17.5px}
+article ul,article ol{margin:0 0 20px 24px;font-size:17.5px}
+article li{margin-bottom:8px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:8px 0 30px}
+.toc strong{color:var(--ink)}
+.toc ol{margin:10px 0 0 20px;font-size:16px}
+.tip{background:var(--tint);border-left:4px solid var(--blue-d);border-radius:10px;padding:16px 20px;margin:24px 0}
+.tip p{margin:0;font-size:16.5px}
+figure{margin:26px 0}
+figure img{border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.08)}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.cta{background:linear-gradient(135deg,#eaf3ff,#f4f7fc);border:1px solid #cfe3ff;border-radius:18px;padding:30px;margin:44px 0 10px;text-align:center}
+.cta h2{margin:0 0 8px;font-size:26px}
+.cta p{margin-bottom:18px}
+.related{border-top:1px solid var(--line);margin-top:44px;padding-top:26px}
+.related h2{font-size:20px;margin:0 0 12px}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:10px 0 70px}
+.post{border:1px solid var(--line);border-radius:18px;padding:26px;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(15,23,42,.05)}
+.post:hover{border-color:#bcd9ff}
+.post .tag{align-self:flex-start;background:var(--tint);color:var(--blue-d);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:12px}
+.post h2{font-size:21px;line-height:1.25;color:var(--ink);margin-bottom:10px}
+.post p{font-size:15.5px;flex:1;margin-bottom:14px}
+.post span.more{color:var(--blue-d);font-weight:700;font-size:15px}
+.bloghead{padding:56px 0 20px}
+.bloghead h1{font-size:clamp(34px,5vw,50px);color:var(--ink);letter-spacing:-.02em;line-height:1.1;margin-bottom:12px}
+.bloghead p{font-size:19px;max-width:640px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:none;color:inherit}.foot a:hover{color:var(--ink)}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="AnalyticsHero home"><img src="logo.svg" alt="" width="36" height="36">AnalyticsHero</a>
+    <nav class="links" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="blog.html">Blog</a>
+      <a href="./#faq">FAQ</a>
+      <a href="https://analyticshero.tawk.help">Help</a>
+      <a class="btn" href="https://apps.shopify.com/analyticshero">Install free</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article>
+  <p class="crumbs"><a href="./">Home</a> › <a href="blog.html">Blog</a></p>
+  <h1>How to add products to a Shopify blog post, and see if readers click them</h1>
+  <p class="meta">By Georgios Semertzidis, founder of AnalyticsHero · <time datetime="2026-12-15">December 15, 2026</time></p>
+  <p class="intro">A blog post without products is a nice read, but it doesn't sell. The good news: adding products to a Shopify blog post takes only a few minutes. Here are three ways to do it, where to place them, and how to find out which products your readers actually click.</p>
+  <nav class="toc" aria-label="Contents"><strong>In this article</strong><ol><li><a href="#links">Option 1: Add a product link in the text</a></li><li><a href="#images">Option 2: Link a product image</a></li><li><a href="#section">Option 3: Show a featured product with your theme</a></li><li><a href="#where">Where to place products in a post</a></li><li><a href="#track">See which products readers click</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+  
+<h2 id="links">Option 1: Add a product link in the text</h2>
+<p>This is the easiest and most natural way. You mention a product where it helps the reader and link it.</p>
+<ol>
+  <li>Open the product in your store and copy its address. It looks like <em>yourstore.com/products/product-name</em>.</li>
+  <li>In your Shopify admin, go to <em>Online Store → Blog posts</em> and open your post.</li>
+  <li>Select the words you want to link, for example “our waterproof hiking socks”.</li>
+  <li>Click the link button in the editor toolbar, paste the product address and save.</li>
+  <li>Save the blog post and check the link on your live store.</li>
+</ol>
+<div class="tip"><p><strong>Tip:</strong> Link words that describe the benefit or the product, not “click here”. “Our waterproof hiking socks” tells readers and search engines what to expect.</p></div>
+
+<h2 id="images">Option 2: Link a product image</h2>
+<p>Readers often click images more than text. A photo of the product in use, linked to the product page, works very well.</p>
+<ol>
+  <li>In the blog post editor, place the cursor where the image should go and insert an image.</li>
+  <li>Use a real photo of the product in use, not only a white-background packshot.</li>
+  <li>Select the image and add a link to the product page, the same way as with text.</li>
+  <li>Add alt text that describes the image, for example “Hiker wearing grey waterproof socks on a wet trail”.</li>
+</ol>
+<p>Add a short line under the image like “Shop the waterproof socks →”. It makes clear that the image is clickable.</p>
+
+<h2 id="section">Option 3: Show a featured product with your theme</h2>
+<p>Many Online Store 2.0 themes let you add sections like “Featured product” or “Product grid” to the blog post template:</p>
+<ol>
+  <li>Go to <em>Online Store → Themes → Customize</em>.</li>
+  <li>At the top, switch to the blog post (article) template.</li>
+  <li>Click <em>Add section</em> and choose a product section, if your theme offers one.</li>
+  <li>Pick the product or collection and save.</li>
+</ol>
+<p>Keep in mind: a section in the template appears on <strong>every</strong> post that uses this template. If different posts need different products, create an additional article template for each topic, or use text links and linked images instead.</p>
+
+<h2 id="where">Where to place products in a post</h2>
+<p>Placement matters as much as the link itself:</p>
+<ul>
+  <li><strong>One link early.</strong> Many readers never reach the end. Place the first product link in the first third, where the product solves the problem you're writing about.</li>
+  <li><strong>One call to action at the end.</strong> Readers who finish the article are the most interested. Give them a clear next step.</li>
+  <li><strong>Two or three links are enough.</strong> Too many links feel like an ad and readers stop trusting the article.</li>
+  <li><strong>Link the right product.</strong> If the post is about beginners, link the beginner set, not your most expensive product.</li>
+</ul>
+
+<h2 id="track">See which products readers click</h2>
+<p>Once your products are in place, you want to know if it works. Shopify doesn't show which blog post led to which product click. <a href="./">AnalyticsHero</a>, our free app, does this automatically.</p>
+<figure><img src="top-posts.png" alt="AnalyticsHero showing top blog posts and top clicked products" loading="lazy"><figcaption>Top posts and the products readers click, in AnalyticsHero.</figcaption></figure>
+<p>How to use it:</p>
+<ol>
+  <li><strong>Install AnalyticsHero</strong> from the Shopify App Store. Tracking starts automatically, no code needed.</li>
+  <li><strong>Turn on the app embed</strong> once under <em>Online Store → Themes → Customize → App embeds</em>, so reading time and scroll depth are measured too.</li>
+  <li><strong>After a few days</strong>, open the app and check product clicks per post and the list of top clicked products.</li>
+  <li><strong>Compare.</strong> Did the post get more clicks after you added a linked image? Did readers click a different product than you expected?</li>
+  <li><strong>Check the content audit.</strong> It lists posts without any product links, so you know where to add them next.</li>
+</ol>
+<p>If a post has readers but still no clicks, follow our tutorial: <a href="improve-shopify-blog-post-product-clicks.html">turn a blog post with views but no sales into one that sells</a>.</p>
+<div class="cta">
+  <h2>Find out which products your readers click</h2>
+  <p>Free Shopify app. Product clicks per post, no Google Analytics needed.</p>
+  <a class="btn" href="https://apps.shopify.com/analyticshero">Install AnalyticsHero free →</a>
+</div>
+
+  <h2 id="faq">Frequently asked questions</h2><h3>How do I link a product in a Shopify blog post?</h3><p>Copy the product URL, open the post under Online Store → Blog posts, select the text, click the link button in the editor and paste the URL.</p><h3>Can I show a product box in a Shopify blog post?</h3><p>Many Online Store 2.0 themes let you add a product section to the blog post template in the theme editor. Note that it then appears on every post using that template.</p><h3>How many product links should a blog post have?</h3><p>Two or three well-placed links are usually enough: one early in the article and one call to action at the end.</p><h3>How can I see which products readers click from my blog?</h3><p>Shopify doesn't show this by default. AnalyticsHero tracks product clicks per blog post automatically, without Google Analytics.</p>
+  <section class="related"><h2>Read next</h2><ul><li><a href="shopify-blog-sell-products.html">How to use your Shopify blog to get customers and sell more products</a></li><li><a href="shopify-blog-analytics-without-google-analytics.html">How to see which Shopify blog posts drive sales, without Google Analytics</a></li><li><a href="improve-shopify-blog-post-product-clicks.html">Tutorial: turn a blog post with views but no sales into one that sells</a></li><li><a href="shopify-blog-not-getting-traffic.html">Why is my Shopify blog not getting traffic? 9 reasons and how to fix them</a></li><li><a href="shopify-blog-post-ideas.html">40 Shopify blog post ideas that bring customers</a></li></ul></section>
+</article>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Georgios Semertzidis · Berlin, Germany</div>
+    <nav aria-label="Footer">
+      <a href="https://apps.shopify.com/analyticshero">Shopify App Store</a>
+      <a href="blog.html">Blog</a>
+      <a href="https://analyticshero.tawk.help">Help center</a>
+      <a href="mailto:hello@bloghero.io">Contact</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
